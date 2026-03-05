@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - Microfinance</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/user.css">
+    <style>
+        /* Member Dashboard Specific Styles */
+        .member-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .quick-stat {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .quick-stat:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .quick-stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(44, 160, 120, 0.1);
+            border-radius: 10px;
+            color: var(--brand-green);
+        }
+
+        .quick-stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .quick-stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .member-info-card {
+            background: linear-gradient(135deg, var(--brand-green) 0%, #1e7e5e 100%);
+            color: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .member-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .member-details h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .member-id {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .member-status {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            width: 24px;
+            height: 24px;
+            color: var(--brand-green);
+        }
+
+        .view-all-link {
+            color: var(--brand-green);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-all-link:hover {
+            opacity: 0.8;
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: var(--background);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .transaction-item:hover {
+            background: rgba(44, 160, 120, 0.05);
+        }
+
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(44, 160, 120, 0.1);
+            border-radius: 8px;
+            color: var(--brand-green);
+        }
+
+        .transaction-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .transaction-type {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .transaction-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .transaction-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .amount-positive {
+            color: #22c55e;
+        }
+
+        .amount-negative {
+            color: #ef4444;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(44, 160, 120, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--brand-green);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: var(--brand-green);
+            color: white;
+            box-shadow: 0 4px 12px rgba(44, 160, 120, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .member-dashboard {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .member-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .member-info-header {
+                flex-direction: column;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="page-header" style="padding: 20px 32px; background: var(--surface); border-bottom: 1px solid var(--border-color);">
+        <div class="header-left">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <img src="../img/logo.png" alt="Logo" style="width: 40px; height: 40px;">
+                <div>
+                    <h1 style="font-size: 24px; font-weight: 700; color: var(--text-primary); margin: 0;">Microfinance</h1>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Member Portal</p>
+                </div>
+            </div>
+        </div>
+        <div class="header-right" style="display: flex; gap: 16px; align-items: center; position: relative;">
+            <button class="icon-btn" id="userMenuBtn" title="User Menu">
+                <i data-lucide="user-circle"></i>
+            </button>
+            <div id="userMenu" style="display:none; position:absolute; top:48px; right:0; background: var(--surface); border:1px solid var(--border-color); border-radius:8px; box-shadow:var(--shadow-lg); z-index:100;">
+                <a href="settings.html" style="display:block; padding:8px 16px; color:var(--text-primary); text-decoration:none;">Profile</a>
+                <a href="login.html" style="display:block; padding:8px 16px; color:var(--text-primary); text-decoration:none;">Logout</a>
+            </div>
+            <button class="icon-btn" title="Notifications" onclick="window.location.href='notifications.html'" style="position: relative;"><i data-lucide="bell"></i><span id="notifBadge" style="position: absolute; top: 5px; right: 5px; min-width: 16px; height: 16px; background: #ef4444; color: white; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: 700; padding: 0 4px;">0</span></button>
+            <a href="login.html" class="icon-btn" title="Logout">
+                <i data-lucide="log-out"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 32px;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <!-- Member Info Card -->
+            <div class="member-info-card">
+                <div class="member-info-header">
+                    <div class="member-details">
+                        <h3 id="memberName">Maria Gonzales</h3>
+                        <div class="member-id">Member ID: <strong>MF-2024-0157</strong></div>
+                        <div class="member-status">Active Member</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Member Since</div>
+                        <div style="font-size: 18px; font-weight: 700;">Jan 2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="member-dashboard">
+                <div class="quick-stat">
+                    <div class="quick-stat-icon">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <div class="quick-stat-label">Total Savings</div>
+                    <div class="quick-stat-value">₱12,450</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="quick-stat-label">Active Loans</div>
+                    <div class="quick-stat-value">1</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-icon">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div class="quick-stat-label">Credit Score</div>
+                    <div class="quick-stat-value">850</div>
+                </div>
+            </div>
+
+            <!-- Notifications Widget -->
+            <div class="content-section">
+                <div class="section-header">
+                    <span class="section-title">
+                        <i data-lucide="bell"></i>
+                        Recent Alerts
+                    </span>
+                    <a href="notifications.html" class="view-all-link">View All</a>
+                </div>
+                <div id="recentNotifs" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            </div>
+            <!-- Recent Transactions -->
+            <div class="content-section">
+                <div class="section-header">
+                    <span class="section-title">
+                        <i data-lucide="history"></i>
+                        Recent Transactions
+                    </span>
+                    <a href="#" class="view-all-link">View All</a>
+                </div>
+                <div class="transaction-list">
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">
+                                <i data-lucide="plus-circle"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <span class="transaction-type">Savings Deposit</span>
+                                <span class="transaction-date">Feb 8, 2026</span>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-positive">+ ₱2,000</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">
+                                <i data-lucide="minus-circle"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <span class="transaction-type">Loan Payment</span>
+                                <span class="transaction-date">Feb 5, 2026</span>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-negative">- ₱5,000</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">
+                                <i data-lucide="plus-circle"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <span class="transaction-type">Interest Credit</span>
+                                <span class="transaction-date">Feb 1, 2026</span>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-positive">+ ₱156</div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <a href="#" class="action-btn">
+                        <i data-lucide="plus"></i>
+                        New Deposit
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i data-lucide="file-text"></i>
+                        Loan Request
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i data-lucide="download"></i>
+                        Download Statement
+                    </a>
+                </div>
+            </div>
+
+            <!-- Active Loan -->
+            <div class="content-section">
+                <div class="section-header">
+                    <span class="section-title">
+                        <i data-lucide="credit-card"></i>
+                        Active Loan
+                    </span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div>
+                        <div style="margin-bottom: 16px;">
+                            <label style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">Loan Amount</label>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--text-primary); margin-top: 4px;">₱25,000</div>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <label style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">Outstanding Balance</label>
+                            <div style="font-size: 20px; font-weight: 700; color: #ef4444; margin-top: 4px;">₱15,200</div>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">Interest Rate</label>
+                            <div style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin-top: 4px;">8.5% p.a.</div>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--text-secondary); font-weight: 500; display: block; margin-bottom: 12px;">Repayment Progress</label>
+                        <div style="background: var(--background); border-radius: 10px; overflow: hidden; margin-bottom: 12px;">
+                            <div style="background: linear-gradient(90deg, var(--brand-green) 0%, #1e7e5e 100%); height: 8px; width: 39%;"></div>
+                        </div>
+                        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">39% Paid • 9 months remaining</div>
+                        <a href="#" class="action-btn" style="display: flex; justify-content: center; width: 100%; margin: 0;">
+                            <i data-lucide="send"></i>
+                            Make Payment
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="content-section">
+                <div class="section-header">
+                    <span class="section-title">
+                        <i data-lucide="link"></i>
+                        Quick Links
+                    </span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                    <a href="#" class="action-btn">
+                        <i data-lucide="file-text"></i>
+                        My Documents
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i data-lucide="settings"></i>
+                        Account Settings
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i data-lucide="help-circle"></i>
+                        Help & Support
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i data-lucide="message-square"></i>
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Initialize lucide icons
+        lucide.createIcons();
+
+        // User menu toggle
+        const userMenuBtnEl = document.getElementById('userMenuBtn');
+        const userMenuEl = document.getElementById('userMenu');
+        userMenuBtnEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            userMenuEl.style.display = userMenuEl.style.display === 'block' ? 'none' : 'block';
+        });
+        document.addEventListener('click', (e) => {
+            if (!userMenuEl.contains(e.target) && e.target !== userMenuBtnEl) {
+                userMenuEl.style.display = 'none';
+            }
+        });
+
+        // Notification badge sync
+        function updateNotifBadge() {
+            const key = 'mf_notifications_v1';
+            let count = 0;
+            try {
+                const data = JSON.parse(localStorage.getItem(key) || '[]');
+                if (Array.isArray(data)) count = data.filter(n => n.unread).length;
+            } catch (e) { count = 0; }
+            const badge = document.getElementById('notifBadge');
+            if (!badge) return;
+            if (count > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = count > 99 ? '99+' : String(count);
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        updateNotifBadge();
+        window.addEventListener('notifications:updated', updateNotifBadge);
+
+        // Render recent notifications (top 3)
+        function renderRecentNotifications() {
+            const key = 'mf_notifications_v1';
+            let items = [];
+            try { items = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { items = []; }
+            const container = document.getElementById('recentNotifs');
+            if (!container) return;
+            if (!Array.isArray(items) || items.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i data-lucide="inbox"></i><p>No recent alerts</p></div>`;
+                window.lucide.createIcons();
+                return;
+            }
+
+            const recent = items.slice().sort((a,b)=> (b.id||0)-(a.id||0)).slice(0,3);
+            container.innerHTML = recent.map(n => `
+                <div style="padding: 12px; border-left: 4px solid ${n.type==='payment'? '#f59e0b' : n.type==='savings' ? '#22c55e' : 'var(--brand-green)'}; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">${n.title}</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">${n.message} ${n.amount ? `<strong style=\"color: ${n.amountType==='positive'? '#22c55e':'#ef4444'}\">${n.amount}</strong>`: ''}</div>
+                    <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">${n.time}</div>
+                </div>
+            `).join('');
+            window.lucide.createIcons();
+        }
+
+        renderRecentNotifications();
+        window.addEventListener('notifications:updated', () => {
+            renderRecentNotifications();
+            updateNotifBadge();
+        });
+
+        // quick action buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const text = btn.textContent.trim();
+                if (text.includes('Deposit')) {
+                    window.location.href = '../modules/savingstracking.html';
+                } else if (text.includes('Loan Request')) {
+                    window.location.href = '../modules/consolidation.html';
+                } else if (text.includes('Download Statement')) {
+                    alert('Statement download coming soon');
+                } else {
+                    alert(text + ' clicked');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

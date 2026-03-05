@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Center - Microfinance</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/user.css">
+    <style>
+        .notification-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .notification-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .notification-action-btn {
+            padding: 8px 16px;
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        .notification-action-btn:hover {
+            background: rgba(44, 160, 120, 0.1);
+            border-color: var(--brand-green);
+            color: var(--brand-green);
+        }
+
+        .notification-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--brand-green);
+            border-color: var(--brand-green);
+            color: white;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--brand-green);
+        }
+
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .notification-item {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-item:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--brand-green);
+        }
+
+        .notification-item.unread {
+            background: rgba(44, 160, 120, 0.05);
+            border-color: var(--brand-green);
+        }
+
+        .notification-item.unread::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--brand-green);
+            border-radius: 12px 0 0 12px;
+        }
+
+        .notification-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .notification-icon.savings {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+
+        .notification-icon.loan {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .notification-icon.payment {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .notification-icon.system {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        }
+
+        .notification-icon.alert {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .notification-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .notification-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .notification-title-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .notification-type {
+            display: inline-block;
+            padding: 4px 8px;
+            background: rgba(44, 160, 120, 0.1);
+            color: var(--brand-green);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .notification-type.loan {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .notification-type.payment {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .notification-type.alert {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .notification-message {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .notification-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .notification-amount {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .notification-amount.positive {
+            color: #22c55e;
+        }
+
+        .notification-amount.negative {
+            color: #ef4444;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .notification-actions-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .notification-action-link {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--brand-green);
+            transition: var(--transition);
+        }
+
+        .notification-action-link:hover {
+            background: var(--brand-green);
+            color: white;
+            border-color: var(--brand-green);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            opacity: 0.3;
+        }
+
+        .empty-state-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .unread-badge {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--brand-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brand-green);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .notification-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .notification-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .notification-filters {
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+
+            .notification-item {
+                gap: 12px;
+            }
+
+            .notification-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="page-header" style="padding: 20px 32px; background: var(--surface); border-bottom: 1px solid var(--border-color);">
+        <div class="header-left">
+            <button class="mobile-menu-btn" onclick="history.back()" style="margin-right: 16px; border: none; background: none; cursor: pointer; color: var(--text-primary);">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(44, 160, 120, 0.1); display: flex; align-items: center; justify-content: center; color: var(--brand-green);">
+                    <i data-lucide="bell"></i>
+                </div>
+                <div>
+                    <h1 style="font-size: 24px; font-weight: 700; color: var(--text-primary); margin: 0;">Notification Center</h1>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Monitor your savings and loan updates</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 32px;">
+        <div class="notification-container">
+            <!-- Statistics -->
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalUnread">3</div>
+                    <div class="stat-label">Unread Notifications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="savingsCount">5</div>
+                    <div class="stat-label">Savings Updates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="loanCount">2</div>
+                    <div class="stat-label">Loan Reminders</div>
+                </div>
+            </div>
+
+            <!-- Header with Actions -->
+            <div class="notification-header">
+                <h2 class="notification-title">
+                    All Notifications
+                    <span class="unread-badge" id="unreadIndicator" style="display: inline-block; margin-left: 8px;"></span>
+                </h2>
+                <div class="notification-actions">
+                    <button class="notification-action-btn" onclick="markAllAsRead()">Mark All as Read</button>
+                    <button class="notification-action-btn" onclick="clearNotifications()">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="notification-filters">
+                <button class="filter-btn active" data-type="all">All</button>
+                <button class="filter-btn" data-type="savings">
+                    <i data-lucide="wallet" style="width: 14px; height: 14px; display: inline; margin-right: 4px;"></i>
+                    Savings
+                </button>
+                <button class="filter-btn" data-type="loan">
+                    <i data-lucide="credit-card" style="width: 14px; height: 14px; display: inline; margin-right: 4px;"></i>
+                    Loans
+                </button>
+                <button class="filter-btn" data-type="payment">
+                    <i data-lucide="send" style="width: 14px; height: 14px; display: inline; margin-right: 4px;"></i>
+                    Payments
+                </button>
+                <button class="filter-btn" data-type="alerts">
+                    <i data-lucide="alert-circle" style="width: 14px; height: 14px; display: inline; margin-right: 4px;"></i>
+                    Alerts
+                </button>
+            </div>
+
+            <!-- Notifications List -->
+            <div class="notification-list" id="notificationList">
+                <!-- Notifications will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+    <script>
+        // Sample notifications data
+        const notificationsData = [
+            {
+                id: 1,
+                type: 'savings',
+                title: 'Savings Deposit Confirmed',
+                message: 'Your deposit of ₱2,000 has been successfully added to your savings account.',
+                amount: '+ ₱2,000',
+                amountType: 'positive',
+                time: '2 hours ago',
+                unread: true,
+                icon: '💰'
+            },
+            {
+                id: 2,
+                type: 'payment',
+                title: 'Loan Payment Reminder',
+                message: 'Your loan payment of ₱5,000 is due on February 15, 2026.',
+                amount: '₱5,000',
+                amountType: 'negative',
+                time: '5 hours ago',
+                unread: true,
+                icon: '⏰'
+            },
+            {
+                id: 3,
+                type: 'savings',
+                title: 'Interest Credit',
+                message: 'Monthly interest of ₱156 has been credited to your savings account.',
+                amount: '+ ₱156',
+                amountType: 'positive',
+                time: '1 day ago',
+                unread: true,
+                icon: '📈'
+            },
+            {
+                id: 4,
+                type: 'loan',
+                title: 'Loan Status Update',
+                message: 'Your loan application has been approved! You can now withdraw the funds.',
+                amount: '₱25,000',
+                amountType: 'positive',
+                time: '3 days ago',
+                unread: false,
+                icon: '✅'
+            },
+            {
+                id: 5,
+                type: 'alerts',
+                title: 'Withdrawal Limit Alert',
+                message: 'You are approaching your monthly withdrawal limit. Current usage: 85%',
+                amount: '',
+                amountType: '',
+                time: '4 days ago',
+                unread: false,
+                icon: '⚠️'
+            },
+            {
+                id: 6,
+                type: 'payment',
+                title: 'Payment Successful',
+                message: 'Your loan payment of ₱5,000 has been processed successfully.',
+                amount: '- ₱5,000',
+                amountType: 'negative',
+                time: '5 days ago',
+                unread: false,
+                icon: '💳'
+            },
+            {
+                id: 7,
+                type: 'savings',
+                title: 'Savings Goal Milestone',
+                message: 'Congratulations! You have reached ₱10,000 in your savings. You\'re 50% towards your goal!',
+                amount: '₱10,000',
+                amountType: 'positive',
+                time: '1 week ago',
+                unread: false,
+                icon: '🎯'
+            },
+            {
+                id: 8,
+                type: 'system',
+                title: 'Account Verification Complete',
+                message: 'Your account has been verified and fully activated. All features are now available.',
+                amount: '',
+                amountType: '',
+                time: '2 weeks ago',
+                unread: false,
+                icon: '🔐'
+            }
+        ];
+
+        const NOTIF_STORAGE_KEY = 'mf_notifications_v1';
+
+        let stored = null;
+        try { stored = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY)); } catch(e) { stored = null; }
+
+        let allNotifications = stored && Array.isArray(stored) ? stored : [...notificationsData];
+        if (!stored) localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(allNotifications));
+
+        let currentFilter = 'all';
+
+        function saveNotifications() {
+            localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(allNotifications));
+            try { window.dispatchEvent(new Event('notifications:updated')); } catch(e) {}
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'savings': '💰',
+                'loan': '💼',
+                'payment': '💳',
+                'system': '⚙️',
+                'alerts': '⚠️'
+            };
+            return icons[type] || '🔔';
+        }
+
+        function renderNotifications(notifications) {
+            const notificationList = document.getElementById('notificationList');
+            
+            if (notifications.length === 0) {
+                notificationList.innerHTML = `
+                    <div class="empty-state">
+                        <i data-lucide="inbox"></i>
+                        <div class="empty-state-text">No notifications</div>
+                        <p>You're all caught up! Check back later for new updates.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            notificationList.innerHTML = notifications.map(notification => `
+                <div class="notification-item ${notification.unread ? 'unread' : ''}" onclick="markAsRead(${notification.id})">
+                    <div class="notification-icon ${notification.type}">
+                        ${getNotificationIcon(notification.type)}
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-header-row">
+                            <div>
+                                <div class="notification-title-text">${notification.title}</div>
+                                <span class="notification-type ${notification.type}">${notification.type}</span>
+                            </div>
+                            ${notification.amount ? `<div class="notification-amount ${notification.amountType}">${notification.amount}</div>` : ''}
+                        </div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-meta">
+                            <span class="notification-time">${notification.time}</span>
+                        </div>
+                        ${notification.type === 'payment' ? `
+                            <div class="notification-actions-row">
+                                <button class="notification-action-link" onclick="event.stopPropagation(); makePayment()">Make Payment</button>
+                            </div>
+                        ` : ''}
+                        ${notification.type === 'savings' ? `
+                            <div class="notification-actions-row">
+                                <button class="notification-action-link" onclick="event.stopPropagation(); viewSavings()">View Details</button>
+                            </div>
+                        ` : ''}
+                        ${notification.type === 'loan' ? `
+                            <div class="notification-actions-row">
+                                <button class="notification-action-link" onclick="event.stopPropagation(); viewLoan()">View Loan</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+            updateStats();
+        }
+
+        function filterNotifications(type, el) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (el && el.classList.contains('filter-btn')) {
+                el.classList.add('active');
+            } else {
+                const b = document.querySelector(`.filter-btn[data-type="${type}"]`);
+                if (b) b.classList.add('active');
+            }
+
+            let filtered = allNotifications;
+            if (type !== 'all') {
+                filtered = allNotifications.filter(n => n.type === type);
+            }
+
+            renderNotifications(filtered);
+        }
+
+        // Attach click listeners to filter buttons (safer than relying on inline event handlers)
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const type = btn.getAttribute('data-type') || (btn.textContent || '').trim().toLowerCase();
+                    filterNotifications(type, btn);
+                });
+            });
+        });
+
+        function markAsRead(notificationId) {
+            const notification = allNotifications.find(n => n.id === notificationId);
+            if (notification) {
+                notification.unread = false;
+                saveNotifications();
+                filterNotifications(currentFilter);
+            }
+        }
+
+        function markAllAsRead() {
+            allNotifications.forEach(n => n.unread = false);
+            saveNotifications();
+            filterNotifications(currentFilter);
+            if (typeof showToast === 'function') showToast('All notifications marked read','info');
+        }
+
+        function clearNotifications() {
+            if (confirm('Are you sure you want to clear all notifications?')) {
+                allNotifications = [];
+                saveNotifications();
+                filterNotifications('all');
+                if (typeof showToast === 'function') showToast('Notifications cleared','info');
+            }
+        }
+
+        function updateStats() {
+            const unreadCount = allNotifications.filter(n => n.unread).length;
+            const savingsCount = allNotifications.filter(n => n.type === 'savings').length;
+            const loanCount = allNotifications.filter(n => n.type === 'loan').length;
+
+            document.getElementById('totalUnread').textContent = unreadCount;
+            document.getElementById('savingsCount').textContent = savingsCount;
+            document.getElementById('loanCount').textContent = loanCount;
+
+            document.getElementById('unreadIndicator').style.display = unreadCount > 0 ? 'inline-block' : 'none';
+        }
+
+        function makePayment() {
+            if (typeof showToast === 'function') showToast('Redirecting to payment page...','info');
+            else alert('Redirecting to payment page...');
+        }
+
+        function viewSavings() {
+            if (typeof showToast === 'function') showToast('Viewing savings details...','info');
+            else alert('Viewing savings details...');
+        }
+
+        function viewLoan() {
+            if (typeof showToast === 'function') showToast('Viewing loan details...','info');
+            else alert('Viewing loan details...');
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Initialize
+        renderNotifications(allNotifications);
+        saveNotifications();
+        lucide.createIcons();
+    </script>
+</body>
+</html>

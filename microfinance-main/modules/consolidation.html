@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Consolidation Module</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/modules.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="../img/logo.png" alt="Logo" class="logo">
+                </div>
+                <div class="logo-text">
+                    <h2 class="app-name">Microfinance</h2>
+                    <span class="app-tagline">32005</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i data-lucide="panel-left-close"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">MAIN MENU</span>
+                
+                <a href="../dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="communication">
+                        <div class="nav-item-content">
+                            <i data-lucide="message-circle"></i>
+                            <span>Communication Management</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-communication">
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="send"></i>
+                            <span>Send Messages</span>
+                        </a>
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="clock"></i>
+                            <span>Reminders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="savings">
+                        <div class="nav-item-content">
+                            <i data-lucide="piggy-bank"></i>
+                            <span>Savings Tracking</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-savings">
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="receipt"></i>
+                            <span>View Records</span>
+                        </a>
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="plus-circle"></i>
+                            <span>Deposits</span>
+                        </a>
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="bar-chart-3"></i>
+                            <span>Reports</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="social">
+                        <div class="nav-item-content">
+                            <i data-lucide="users"></i>
+                            <span>Social Performance</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-social">
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="user-check"></i>
+                            <span>Members</span>
+                        </a>
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="trending-up"></i>
+                            <span>Impact</span>
+                        </a>
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="pie-chart"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu active" data-module="consolidation">
+                        <div class="nav-item-content">
+                            <i data-lucide="database"></i>
+                            <span>Consolidation</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu active" id="submenu-consolidation">
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="merge"></i>
+                            <span>Data Integration</span>
+                        </a>
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Quality</span>
+                        </a>
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="monitor"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">SETTINGS</span>
+                
+                <a href="./configuration.html" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Configuration</span>
+                </a>
+
+                <a href="./security.html" class="nav-item">
+                    <i data-lucide="shield"></i>
+                    <span>Security</span>
+                </a>
+
+                <a href="../login.html" class="nav-item">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../img/profile.png" alt="User">
+                </div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+                <button class="user-menu-btn">
+                    <i data-lucide="more-vertical"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="header-title">
+                    <h1>Data Consolidation</h1>
+                    <p>Manage data integration and quality assurance</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="search" placeholder="Search tasks...">
+                </div>
+                <button class="icon-btn">
+                    <i data-lucide="bell"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="header-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+                    <h2>Consolidation Status</h2>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" id="totalTasks">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value" id="completedTasks">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">In Progress</span>
+                        <span class="stat-value" id="inProgressTasks">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Data Quality Score</span>
+                        <span class="stat-value" id="qualityScore">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Integration -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="merge"></i>
+                    Data Integration
+                </h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Integration Task Name</label>
+                        <input type="text" id="taskName" placeholder="Enter task name">
+                    </div>
+                    <div class="form-group">
+                        <label>Data Source</label>
+                        <select id="dataSource">
+                            <option value="communications">Communications Module</option>
+                            <option value="savings">Savings Module</option>
+                            <option value="social">Social Module</option>
+                            <option value="external">External Database</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Records to Process</label>
+                        <input type="number" id="recordCount" placeholder="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Priority Level</label>
+                        <select id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="taskDescription" placeholder="Describe the integration task..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="createIntegrationTask()">
+                        <i data-lucide="save"></i>
+                        <span>Create Task</span>
+                    </button>
+                    <button class="btn-secondary" onclick="clearTaskForm()">
+                        <i data-lucide="x"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Integration Tasks -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="list-checks"></i>
+                    Active Integration Tasks
+                </h3>
+
+                <div id="tasksList"></div>
+            </div>
+
+            <!-- Duplicate Detection -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="alert-circle"></i>
+                    Duplicate Detection & Cleaning
+                </h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Scan Field</label>
+                        <select id="scanField">
+                            <option value="memberId">Member ID</option>
+                            <option value="email">Email</option>
+                            <option value="phone">Phone Number</option>
+                            <option value="accountNum">Account Number</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Matching Tolerance (%)</label>
+                        <input type="range" id="tolerance" min="50" max="100" value="100" onchange="updateToleranceDisplay()">
+                        <span id="toleranceValue">100%</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="scanForDuplicates()">
+                        <i data-lucide="search"></i>
+                        <span>Scan for Duplicates</span>
+                    </button>
+                </div>
+
+                <div id="duplicateResults" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- Data Quality Validation -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="check-circle"></i>
+                    Data Quality Validation
+                </h3>
+
+                <div class="alert-box" id="qaAlert"></div>
+
+                <div class="button-group" style="margin-bottom: 24px;">
+                    <button class="btn-primary" onclick="runQualityCheck()">
+                        <i data-lucide="zap"></i>
+                        <span>Run Quality Validation</span>
+                    </button>
+                </div>
+
+                <div id="qualityReports"></div>
+            </div>
+
+            <!-- Real-time Dashboard -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="monitor"></i>
+                    Consolidation Dashboard
+                </h3>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Total Records</th>
+                                <th>Valid Records</th>
+                                <th>Invalid Records</th>
+                                <th>Quality %</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 32px; color: var(--text-secondary);">
+                                    No data available yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize
+        let integrationTasks = JSON.parse(localStorage.getItem('integrationTasks')) || [];
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        });
+
+        if (localStorage.getItem('sidebarCollapsed') === 'true') {
+            sidebar.classList.add('collapsed');
+        }
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Submenu toggle
+        document.querySelectorAll('.nav-item.has-submenu').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const submenu = btn.nextElementSibling;
+                submenu.classList.toggle('active');
+                btn.classList.toggle('active');
+            });
+        });
+
+        lucide.createIcons();
+
+        // helper: add a system-wide notification (also push to messages store)
+        function addSystemNotification(text) {
+            // messages for communication module
+            let msgs = JSON.parse(localStorage.getItem('messages')) || [];
+            msgs.unshift({
+                id: Date.now() + Math.random(),
+                clientId: 'system',
+                message: text,
+                channel: 'inapp',
+                priority: 'high',
+                status: 'sent',
+                timestamp: new Date().toLocaleString(),
+                deliveryTime: new Date().toLocaleString()
+            });
+            localStorage.setItem('messages', JSON.stringify(msgs));
+
+            // notifications page storage
+            const NOTIF_STORAGE_KEY = 'mf_notifications_v1';
+            let notifs = [];
+            try { notifs = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY)) || []; } catch(e) { notifs = []; }
+            notifs.unshift({
+                id: Date.now() + Math.random(),
+                type: 'system',
+                title: 'System Alert',
+                message: text,
+                amount: '',
+                amountType: '',
+                time: new Date().toLocaleString(),
+                unread: true,
+                icon: '🔔'
+            });
+            localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(notifs));
+            window.dispatchEvent(new Event('notifications:updated'));
+        }
+
+        // Create integration task
+        function createIntegrationTask() {
+            const name = document.getElementById('taskName').value.trim();
+            const source = document.getElementById('dataSource').value;
+            const count = parseInt(document.getElementById('recordCount').value);
+            const priority = document.getElementById('priority').value;
+            const description = document.getElementById('taskDescription').value.trim();
+
+            if (!name || !count) {
+                alert('Please fill required fields');
+                return;
+            }
+
+            integrationTasks.push({
+                id: Date.now(),
+                name: name,
+                source: source,
+                recordCount: count,
+                priority: priority,
+                description: description,
+                status: 'pending',
+                progress: 0,
+                createdDate: new Date().toLocaleDateString()
+            });
+            // notify
+            addSystemNotification(`New integration task \"${name}\" created.`);
+
+            localStorage.setItem('integrationTasks', JSON.stringify(integrationTasks));
+            updateStats();
+            displayTasks();
+            clearTaskForm();
+        }
+
+        // Display tasks
+        function displayTasks() {
+            const list = document.getElementById('tasksList');
+
+            if (integrationTasks.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 32px;">No integration tasks yet</p>';
+                return;
+            }
+
+            list.innerHTML = integrationTasks.map((task, index) => {
+                const statusClass = `status-${task.status}`;
+                return `
+                    <div class="task-card">
+                        <div class="task-header">
+                            <div class="task-title">
+                                <h4>${task.name}</h4>
+                                <p>Source: ${task.source} | ${task.recordCount} records | ${task.priority.toUpperCase()}</p>
+                            </div>
+                            <span class="task-status ${statusClass}">${task.status.toUpperCase()}</span>
+                        </div>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">${task.description}</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${task.progress}%"></div>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 8px;">${task.progress}% Complete</p>
+                        <button class="btn-secondary" onclick="updateTaskProgress(${index})" style="margin-top: 12px; padding: 6px 12px; font-size: 12px;">
+                            Update Progress
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Update task progress
+        function updateTaskProgress(index) {
+            integrationTasks[index].progress = Math.min(integrationTasks[index].progress + 25, 100);
+            if (integrationTasks[index].progress === 100) {
+                integrationTasks[index].status = 'completed';
+            } else if (integrationTasks[index].status === 'pending') {
+                integrationTasks[index].status = 'processing';
+            }
+            localStorage.setItem('integrationTasks', JSON.stringify(integrationTasks));
+            updateStats();
+            displayTasks();
+            addSystemNotification(`Integration task \"${integrationTasks[index].name}\" progress updated to ${integrationTasks[index].progress}%.`);
+        }
+
+        // Clear form
+        function clearTaskForm() {
+            document.getElementById('taskName').value = '';
+            document.getElementById('dataSource').value = 'communications';
+            document.getElementById('recordCount').value = '';
+            document.getElementById('priority').value = 'medium';
+            document.getElementById('taskDescription').value = '';
+        }
+
+        // Update tolerance display
+        function updateToleranceDisplay() {
+            const value = document.getElementById('tolerance').value;
+            document.getElementById('toleranceValue').textContent = value + '%';
+        }
+
+        // Scan for duplicates
+        function scanForDuplicates() {
+            const field = document.getElementById('scanField').value;
+            const results = document.getElementById('duplicateResults');
+            
+            // Simulate duplicate detection
+            const duplicateCount = Math.floor(Math.random() * 10);
+            
+            if (duplicateCount === 0) {
+                results.innerHTML = '<p style="text-align: center; color: var(--brand-green); padding: 24px;">✓ No duplicates found</p>';
+            } else {
+                results.innerHTML = `
+                    <div class="alert-box show">
+                        <strong>Warning:</strong> ${duplicateCount} potential duplicates found on field: ${field}. Review recommended before consolidation.
+                    </div>
+                    <div class="quality-report">
+                        <h5>Duplicate Detection Results</h5>
+                        <div class="quality-metrics">
+                            <div class="metric">
+                                <div class="metric-label">Duplicates Found</div>
+                                <div class="metric-value metric-warning">${duplicateCount}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Unique Records</div>
+                                <div class="metric-value metric-good">245</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Duplicate %</div>
+                                <div class="metric-value metric-warning">${((duplicateCount / 255) * 100).toFixed(1)}%</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Run quality check
+        function runQualityCheck() {
+            const alert = document.getElementById('qaAlert');
+            const reports = document.getElementById('qualityReports');
+
+            reports.innerHTML = `
+                <div class="quality-report">
+                    <h5>Data Integrity Check</h5>
+                    <div class="quality-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Complete Records</div>
+                            <div class="metric-value metric-good">98.5%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Invalid Entries</div>
+                            <div class="metric-value metric-warning">1.5%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Duplicates</div>
+                            <div class="metric-value metric-good">0%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quality-report">
+                    <h5>Format Standardization</h5>
+                    <div class="quality-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Date Format Std</div>
+                            <div class="metric-value metric-good">100%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Phone Format Std</div>
+                            <div class="metric-value metric-good">97.8%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Email Format Std</div>
+                            <div class="metric-value metric-good">99.2%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quality-report">
+                    <h5>Completeness Check</h5>
+                    <div class="quality-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Required Fields</div>
+                            <div class="metric-value metric-good">100%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Missing Values</div>
+                            <div class="metric-value metric-good">2.3%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Overall Quality</div>
+                            <div class="metric-value metric-good">98.2%</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            updateDashboard();
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const table = document.getElementById('dashboardTable');
+            const modules = [
+                { name: 'Communication', total: 156, valid: 154, invalid: 2, quality: 98.7 },
+                { name: 'Savings', total: 245, valid: 241, invalid: 4, quality: 98.4 },
+                { name: 'Social', total: 189, valid: 187, invalid: 2, quality: 98.9 },
+                { name: 'Consolidation', total: 590, valid: 582, invalid: 8, quality: 98.6 }
+            ];
+
+            table.innerHTML = modules.map(mod => `
+                <tr>
+                    <td><strong>${mod.name}</strong></td>
+                    <td>${mod.total}</td>
+                    <td><span style="color: var(--brand-green);">${mod.valid}</span></td>
+                    <td><span style="color: #ef4444;">${mod.invalid}</span></td>
+                    <td><span style="color: var(--brand-green); font-weight: 600;">${mod.quality}%</span></td>
+                    <td><span style="background: rgba(44, 160, 120, 0.1); color: var(--brand-green); padding: 4px 8px; border-radius: 4px; font-size: 12px;">Valid</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // user menu helper
+        function setupUserMenu() {
+            const footer = document.querySelector('.sidebar-footer .user-profile');
+            if (!footer) return;
+            const menu = document.createElement('div');
+            menu.className = 'user-menu-dropdown';
+            menu.innerHTML = `
+                <a href="../user/settings.html">Settings</a>
+                <a href="../login.html">Logout</a>
+            `;
+            footer.appendChild(menu);
+            footer.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('visible'); });
+            document.addEventListener('click', () => { menu.classList.remove('visible'); });
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = integrationTasks.length;
+            const completed = integrationTasks.filter(t => t.status === 'completed').length;
+            const inProgress = integrationTasks.filter(t => t.status === 'processing').length;
+            const quality = total > 0 ? ((completed / total) * 100).toFixed(0) : 0;
+
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('inProgressTasks').textContent = inProgress;
+            document.getElementById('qualityScore').textContent = quality + '%';
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            if (!requireClients()) return;
+            setupUserMenu();
+            updateStats();
+            displayTasks();
+            lucide.createIcons();
+        });
+
+        // generic click alert for unbound buttons (toast if available)
+        document.querySelectorAll('button').forEach(b => {
+            if (!b.onclick) {
+                b.addEventListener('click', () => {
+                    const label = b.textContent.trim() || b.title || 'button';
+                    if (typeof showToast === 'function') showToast(label + ' clicked', 'info');
+                    else alert(label + ' clicked');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

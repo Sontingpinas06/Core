@@ -1,0 +1,35 @@
+graph TB
+    %% actors
+    M["👤 Member"]
+    A["👨‍💼 Admin"]
+
+    %% modules
+    D["Dashboard"]
+    S["Social Performance"]
+    SV["Savings Tracking"]
+    C["Communication"]
+    CO["Consolidation"]
+    CFG["Configuration"]
+    SEC["Security"]
+
+    %% relationships
+    M --> D
+    M --> S
+    M --> SV
+    M --> C
+    M --> CO
+    M --> CFG
+    M --> SEC
+
+    A --> S
+    A --> SV
+    A --> C
+    A --> CO
+    A --> CFG
+    A --> SEC
+
+    %% quick actions included
+    D -.->|includes| S
+    D -.->|includes| SV
+    D -.->|includes| C
+    D -.->|includes| CO

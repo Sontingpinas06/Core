@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Communication Management Module</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/modules.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="../img/logo.png" alt="Logo" class="logo">
+                </div>
+                <div class="logo-text">
+                    <h2 class="app-name">Microfinance</h2>
+                    <span class="app-tagline">32005</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i data-lucide="panel-left-close"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">MAIN MENU</span>
+                
+                <a href="../modules/dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu active" data-module="communication">
+                        <div class="nav-item-content">
+                            <i data-lucide="message-circle"></i>
+                            <span>Communication Management</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu active" id="submenu-communication">
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="send"></i>
+                            <span>Send Messages</span>
+                        </a>
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                        <a href="./communicationmgt.html#reminders" class="submenu-item">
+                            <i data-lucide="clock"></i>
+                            <span>Reminders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="savings">
+                        <div class="nav-item-content">
+                            <i data-lucide="piggy-bank"></i>
+                            <span>Savings Tracking</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-savings">
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="receipt"></i>
+                            <span>View Records</span>
+                        </a>
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="plus-circle"></i>
+                            <span>Deposits</span>
+                        </a>
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="bar-chart-3"></i>
+                            <span>Reports</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="social">
+                        <div class="nav-item-content">
+                            <i data-lucide="users"></i>
+                            <span>Social Performance</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-social">
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="user-check"></i>
+                            <span>Members</span>
+                        </a>
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="trending-up"></i>
+                            <span>Impact</span>
+                        </a>
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="pie-chart"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="consolidation">
+                        <div class="nav-item-content">
+                            <i data-lucide="database"></i>
+                            <span>Consolidation</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-consolidation">
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="merge"></i>
+                            <span>Data Integration</span>
+                        </a>
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Quality</span>
+                        </a>
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="monitor"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">SETTINGS</span>
+                
+                <a href="./configuration.html" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Configuration</span>
+                </a>
+
+                <a href="./security.html" class="nav-item">
+                    <i data-lucide="shield"></i>
+                    <span>Security</span>
+                </a>
+
+                <a href="../login.html" class="nav-item">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../img/profile.png" alt="User">
+                </div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+                <button class="user-menu-btn">
+                    <i data-lucide="more-vertical"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="header-title">
+                    <h1>Communication Management</h1>
+                    <p>Send messages, notifications, and reminders to clients</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="search" placeholder="Search messages...">
+                </div>
+                <button class="icon-btn">
+                    <i data-lucide="bell"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="header-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+                    <h2>Communication Dashboard</h2>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Sent</span>
+                        <span class="stat-value" id="totalSent">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Delivered</span>
+                        <span class="stat-value" id="totalDelivered">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value" id="totalPending">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Scheduled</span>
+                        <span class="stat-value" id="totalScheduled">0</span>
+                    </div>                    <div class="stat-card">
+                        <span class="stat-label">Reminders</span>
+                        <span class="stat-value" id="totalReminders">0</span>
+                    </div>                </div>
+            </div>
+
+            <!-- Message Templates -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="file-text"></i>
+                    Message Templates
+                </h3>
+                <div class="template-buttons">
+                    <button class="template-btn" onclick="useTemplate('Your loan application has been approved. Please visit the office to sign documents.')">
+                        <i data-lucide="check-circle"></i>
+                        <span>Loan Approval</span>
+                    </button>
+                    <button class="template-btn" onclick="useTemplate('Your loan payment of amount due on [Date]. Please make payment to avoid penalties.')">
+                        <i data-lucide="alert-circle"></i>
+                        <span>Payment Reminder</span>
+                    </button>
+                    <button class="template-btn" onclick="useTemplate('Thank you for your business. Your transaction has been completed successfully.')">
+                        <i data-lucide="smile"></i>
+                        <span>Confirmation</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Send Messages -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="send"></i>
+                    Send Message
+                </h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Add Client ID(s)</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="clientId" placeholder="Enter Client ID">
+                            <button class="btn-secondary" onclick="addRecipient()" style="padding: 12px 16px;">
+                                Add
+                            </button>
+                        </div>
+                        <div class="recipients-list" id="recipientsList"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Priority Level</label>
+                        <select id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="isReminder"> Send as Reminder</label>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="message" placeholder="Enter your message here..." maxlength="500"></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span>/500
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Channel</label>
+                        <select id="channel">
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="inapp">In-App Alert</option>
+                            <option value="all" selected>All Channels</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Delivery Time</label>
+                        <select id="schedule">
+                            <option value="now" selected>Send Now</option>
+                            <option value="later">Schedule</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" id="scheduleTime" style="display: none;">
+                    <label>Delivery Date & Time</label>
+                    <input type="datetime-local" id="deliveryTime">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="sendNotification()">
+                        <i data-lucide="send"></i>
+                        <span>Send Message</span>
+                    </button>
+                    <button class="btn-secondary" onclick="clearForm()">
+                        <i data-lucide="x"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Logs -->
+            <div class="section">
+                <div class="log-header">
+                    <h3 class="section-title">
+                        <i data-lucide="history"></i>
+                        Message History
+                    </h3>
+                    <div class="log-controls">
+                        <button onclick="toggleFilters()">
+                            <i data-lucide="filter" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                            Filters
+                        </button>
+                        <button onclick="clearLog()">
+                            <i data-lucide="trash-2" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-section" id="filterSection" style="display: none;">
+                    <input type="text" id="searchLog" placeholder="Search messages..." style="flex: 1; min-width: 200px;">
+                    <select id="filterStatus" onchange="filterLogs()">
+                        <option value="">All Status</option>
+                        <option value="sent">Sent</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                    <select id="filterChannel" onchange="filterLogs()">
+                        <option value="">All Channels</option>
+                        <option value="email">Email</option>
+                        <option value="sms">SMS</option>
+                        <option value="inapp">In-App</option>
+                    </select>
+                </div>
+
+                <div class="log" id="messageLog"></div>
+            </div>
+            <!-- Reminder history -->
+            <div class="section" id="reminders">
+                <div class="log-header">
+                    <h3 class="section-title">
+                        <i data-lucide="clock"></i>
+                        Reminder History
+                    </h3>
+                    <div class="log-controls">
+                        <button onclick="clearReminders()">
+                            <i data-lucide="trash-2" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="reminder-log" id="reminderLog"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+    <script>
+        // Message storage
+        let messages = JSON.parse(localStorage.getItem('messages')) || [];
+        // separate reminders storage
+        let reminders = JSON.parse(localStorage.getItem('reminders')) || [];
+        // recipients now hold objects {id,name}
+        let recipients = [];
+
+        // helper used across modules to enforce business process: client must be registered
+        function isValidClient(clientId) {
+            if (!clientId) return false;
+            const members = JSON.parse(localStorage.getItem('socialMembers')) || [];
+            return members.some(m=>m.memberId === clientId);
+        }
+        window.isValidClient = isValidClient;
+
+        // add notification helper so sending in-app messages also show up in user notifications
+        function addSystemNotification(text, clientId) {
+            const NOTIF_STORAGE_KEY = 'mf_notifications_v1';
+            let notifs = [];
+            try { notifs = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY)) || []; } catch(e) { notifs = []; }
+            notifs.unshift({
+                id: Date.now() + Math.random(),
+                type: 'system',
+                title: 'Message',
+                message: text,
+                amount: '',
+                amountType: '',
+                time: new Date().toLocaleString(),
+                unread: true,
+                icon: '💬',
+                clientId: clientId || ''
+            });
+            localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(notifs));
+            window.dispatchEvent(new Event('notifications:updated'));
+        }
+        window.addSystemNotification = addSystemNotification;
+
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        });
+
+        if (localStorage.getItem('sidebarCollapsed') === 'true') {
+            sidebar.classList.add('collapsed');
+        }
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Submenu toggle
+        document.querySelectorAll('.nav-item.has-submenu').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const submenu = btn.nextElementSibling;
+                submenu.classList.toggle('active');
+                btn.classList.toggle('active');
+            });
+        });
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!requireClients()) return;
+            updateStats();
+            displayMessages();
+            displayReminders();
+            setupEventListeners();
+            setupUserMenu();
+        });
+
+        // Event listeners
+        function setupEventListeners() {
+            document.getElementById('message').addEventListener('input', updateCharCount);
+            document.getElementById('schedule').addEventListener('change', toggleScheduleTime);
+            document.getElementById('searchLog').addEventListener('input', filterLogs);
+        }
+
+        // Character counter
+        function updateCharCount() {
+            const count = document.getElementById('message').value.length;
+            document.getElementById('charCount').textContent = count;
+        }
+
+        // Toggle schedule time
+        function toggleScheduleTime() {
+            const scheduleSelect = document.getElementById('schedule').value;
+            document.getElementById('scheduleTime').style.display = scheduleSelect === 'later' ? 'block' : 'none';
+        }
+
+        // Add recipient(s); accepts comma-separated list and attaches member name
+        function addRecipient() {
+            let raw = document.getElementById('clientId').value.trim();
+            if (!raw) {
+                if (typeof showToast === 'function') showToast('Please enter a Client ID','error');
+                else alert('Please enter a Client ID');
+                return;
+            }
+            const parts = raw.split(/[\s,;]+/).filter(p=>p);
+            let added = 0;
+            const members = JSON.parse(localStorage.getItem('socialMembers')) || [];
+            parts.forEach(clientId => {
+                const member = members.find(m=>m.memberId === clientId);
+                if (!member) {
+                    if (typeof showToast === 'function') showToast(`Client ID ${clientId} not registered; add member first`,'error');
+                    else alert(`Client ID ${clientId} not registered; add member first`);
+                } else if (recipients.some(r=>r.id === clientId)) {
+                    // ignore duplicates silently
+                } else {
+                    recipients.push({id: clientId, name: member.name});
+                    added++;
+                }
+            });
+            if (added > 0) displayRecipients();
+            document.getElementById('clientId').value = '';
+        }
+
+        // Display recipients with names
+        function displayRecipients() {
+            const list = document.getElementById('recipientsList');
+            list.innerHTML = recipients.map((r, index) => `
+                <span class="recipient-tag">
+                    ${r.id} ${r.name ? `(${r.name})` : ''}
+                    <button class="remove-recipient" onclick="removeRecipient(${index})">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        // Remove recipient
+        function removeRecipient(index) {
+            recipients.splice(index, 1);
+            displayRecipients();
+        }
+
+        // Use template
+        function useTemplate(template) {
+            document.getElementById('message').value = template;
+            updateCharCount();
+            document.getElementById('message').focus();
+        }
+
+        // Send notification
+        function sendNotification() {
+            const message = document.getElementById('message').value.trim();
+            const channel = document.getElementById('channel').value;
+            const priority = document.getElementById('priority').value;
+            const schedule = document.getElementById('schedule').value;
+
+            if (recipients.length === 0 || !message) {
+                if (typeof showToast === 'function') showToast('Please add recipients and enter a message','error');
+                else alert('Please add recipients and enter a message');
+                return;
+            }
+
+            let deliveryTime = new Date().toLocaleString();
+            let status = 'sent';
+
+            if (schedule === 'later') {
+                const scheduledTime = document.getElementById('deliveryTime').value;
+                if (!scheduledTime) {
+                    if (typeof showToast === 'function') showToast('Please select a delivery time','error');
+                    else alert('Please select a delivery time');
+                    return;
+                }
+                deliveryTime = new Date(scheduledTime).toLocaleString();
+                status = 'pending';
+            }
+
+            recipients.forEach(r => {
+                messages.unshift({
+                    id: Date.now() + Math.random(),
+                    clientId: r.id,
+                    clientName: r.name,
+                    message: message,
+                    channel: channel,
+                    priority: priority,
+                    status: status,
+                    timestamp: new Date().toLocaleString(),
+                    deliveryTime: deliveryTime
+                });
+                // also add a notification when sending in-app or all channels
+                if (channel === 'inapp' || channel === 'all') {
+                    addSystemNotification(`New message: ${message}`, r.id);
+                }
+            });
+
+            localStorage.setItem('messages', JSON.stringify(messages));
+            updateStats();
+            displayMessages();
+            clearForm();
+            if (typeof showToast === 'function') showToast(isReminder? 'Reminder set' : 'Message sent','success');
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('message').value = '';
+            document.getElementById('priority').value = 'medium';
+            document.getElementById('channel').value = 'all';
+            document.getElementById('schedule').value = 'now';
+            document.getElementById('isReminder').checked = false;
+            recipients = [];
+            displayRecipients();
+            updateCharCount();
+            document.getElementById('scheduleTime').style.display = 'none';
+        }
+
+        // Display messages
+        function displayMessages() {
+            const log = document.getElementById('messageLog');
+
+            if (messages.length === 0) {
+                log.innerHTML = `<div class="empty-state">No messages sent yet</div>`;
+                return;
+            }
+
+            log.innerHTML = messages.map((msg, index) => `
+                <div class="log-entry status-${msg.status}">
+                    <div class="log-entry-header">
+                        <span class="log-client">Client: ${msg.clientId}${msg.clientName ? ' ('+msg.clientName+')' : ''}</span>
+                        <span class="log-status status-badge-${msg.status}">${msg.status.toUpperCase()}</span>
+                        <span class="log-priority priority-${msg.priority}">${msg.priority.toUpperCase()}</span>
+                        <button class="log-delete" onclick="deleteMessage(${index})" title="Delete">
+                            <i data-lucide="trash-2"></i>
+                        </button>
+                    </div>
+                    <div class="log-entry-body">
+                        <p class="log-message">${escapeHtml(msg.message)}</p>
+                        <div class="log-meta">
+                            <span>Channel: ${msg.channel.toUpperCase()}</span>
+                            <span>Sent: ${msg.timestamp}</span>
+                            <span>Delivery: ${msg.deliveryTime}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter logs
+        function filterLogs() {
+            const searchTerm = document.getElementById('searchLog').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus')?.value || '';
+            const channelFilter = document.getElementById('filterChannel')?.value || '';
+
+            const filtered = messages.filter(msg => {
+                const matchSearch = msg.clientId.includes(searchTerm) || msg.message.toLowerCase().includes(searchTerm);
+                const matchStatus = !statusFilter || msg.status === statusFilter;
+                const matchChannel = !channelFilter || msg.channel === channelFilter;
+                return matchSearch && matchStatus && matchChannel;
+            });
+
+            const log = document.getElementById('messageLog');
+
+            if (filtered.length === 0) {
+                log.innerHTML = `<div class="empty-state">No messages match your search</div>`;
+                return;
+            }
+
+            log.innerHTML = filtered.map((msg, index) => `
+                <div class="log-entry status-${msg.status}">
+                    <div class="log-entry-header">
+                        <span class="log-client">Client: ${msg.clientId}</span>
+                        <span class="log-status status-badge-${msg.status}">${msg.status.toUpperCase()}</span>
+                        <span class="log-priority priority-${msg.priority}">${msg.priority.toUpperCase()}</span>
+                    </div>
+                    <div class="log-entry-body">
+                        <p class="log-message">${escapeHtml(msg.message)}</p>
+                        <div class="log-meta">
+                            <span>Channel: ${msg.channel.toUpperCase()}</span>
+                            <span>Sent: ${msg.timestamp}</span>
+                            <span>Delivery: ${msg.deliveryTime}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Toggle filters
+        function toggleFilters() {
+            const filterSection = document.getElementById('filterSection');
+            filterSection.style.display = filterSection.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // display reminder log
+        function displayReminders() {
+            const log = document.getElementById('reminderLog');
+            if (reminders.length === 0) {
+                log.innerHTML = `<div class="empty-state">No reminders set</div>`;
+                return;
+            }
+            log.innerHTML = reminders.map((msg, index) => `
+                <div class="log-entry status-${msg.status}">
+                    <div class="log-entry-header">
+                        <span class="log-client">Client: ${msg.clientId}${msg.clientName ? ' ('+msg.clientName+')' : ''}</span>
+                        <span class="log-status status-badge-${msg.status}">${msg.status.toUpperCase()}</span>
+                        <span class="log-priority priority-${msg.priority}">${msg.priority.toUpperCase()}</span>
+                        <button class="log-delete" onclick="deleteReminder(${index})" title="Delete">
+                            <i data-lucide="trash-2"></i>
+                        </button>
+                    </div>
+                    <div class="log-entry-body">
+                        <p class="log-message">${escapeHtml(msg.message)}</p>
+                        <div class="log-meta">
+                            <span>Channel: ${msg.channel.toUpperCase()}</span>
+                            <span>Set: ${msg.timestamp}</span>
+                            <span>Delivery: ${msg.deliveryTime}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function deleteReminder(index) {
+            if (confirm('Delete this reminder?')) {
+                reminders.splice(index, 1);
+                localStorage.setItem('reminders', JSON.stringify(reminders));
+                updateStats();
+                displayReminders();
+                if (typeof showToast === 'function') showToast('Reminder deleted','info');
+            }
+        }
+
+        // Delete message
+        function deleteMessage(index) {
+            if (confirm('Are you sure you want to delete this message?')) {
+                messages.splice(index, 1);
+                localStorage.setItem('messages', JSON.stringify(messages));
+                updateStats();
+                displayMessages();
+                if (typeof showToast === 'function') showToast('Message deleted','info');
+            }
+        }
+
+        // Clear all logs
+        function clearLog() {
+            if (confirm('Are you sure you want to clear all message history?')) {
+                messages = [];
+                localStorage.setItem('messages', JSON.stringify(messages));
+                updateStats();
+                displayMessages();
+                if (typeof showToast === 'function') showToast('Message history cleared','info');
+            }
+        }
+
+        // Clear all reminders
+        function clearReminders() {
+            if (confirm('Are you sure you want to clear all reminders?')) {
+                reminders = [];
+                localStorage.setItem('reminders', JSON.stringify(reminders));
+                updateStats();
+                displayReminders();
+                if (typeof showToast === 'function') showToast('All reminders cleared','info');
+            }
+        }
+
+        // user menu helper
+        function setupUserMenu() {
+            const footer = document.querySelector('.sidebar-footer .user-profile');
+            if (!footer) return;
+            // build dropdown
+            const menu = document.createElement('div');
+            menu.className = 'user-menu-dropdown';
+            menu.innerHTML = `
+                <a href="../user/settings.html">Settings</a>
+                <a href="../login.html">Logout</a>
+            `;
+            footer.appendChild(menu);
+
+            // handle clicks specifically on button to avoid generic alerts
+            const btn = footer.querySelector('.user-menu-btn');
+            if (btn) {
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    menu.classList.toggle('visible');
+                };
+            }
+
+            // also toggle when anywhere on footer clicked
+            footer.addEventListener('click', (e) => {
+                e.stopPropagation();
+                menu.classList.toggle('visible');
+            });
+            // close when clicking outside
+            document.addEventListener('click', () => {
+                menu.classList.remove('visible');
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = messages.length;
+            const delivered = messages.filter(m => m.status === 'delivered').length;
+            const pending = messages.filter(m => m.status === 'pending').length;
+            const totalRem = reminders.length;
+
+            document.getElementById('totalSent').textContent = total;
+            document.getElementById('totalDelivered').textContent = delivered;
+            document.getElementById('totalPending').textContent = pending;
+            document.getElementById('totalScheduled').textContent = pending;
+            document.getElementById('totalReminders').textContent = totalRem;
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Initialize lucide
+        lucide.createIcons();
+
+        // generic click alert for any unbound button (toast if available)
+        document.querySelectorAll('button').forEach(b => {
+            if (!b.onclick) {
+                b.addEventListener('click', () => {
+                    const label = b.textContent.trim() || b.title || 'button';
+                    if (typeof showToast === 'function') showToast(label + ' clicked', 'info');
+                    else alert(label + ' clicked');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

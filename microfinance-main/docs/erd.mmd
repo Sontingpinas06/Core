@@ -1,0 +1,110 @@
+erDiagram
+    MEMBER ||--o{ SAVINGS_ACCOUNT : owns
+    MEMBER ||--o{ LOAN : applies-for
+    MEMBER ||--o{ TRANSACTION : initiates
+    MEMBER ||--o{ NOTIFICATION : receives
+    SAVINGS_ACCOUNT ||--o{ TRANSACTION : has
+    LOAN ||--o{ TRANSACTION : has
+    LOAN ||--o{ LOAN_PAYMENT : tracks
+    SAVINGS_ACCOUNT ||--o{ INTEREST_CREDIT : earns
+    NOTIFICATION ||--o{ NOTIFICATION_TYPE : categorized-as
+    MEMBER ||--o{ COMMUNICATION : sends-receives
+    MEMBER ||--o{ SOCIAL_PERFORMANCE : participates-in
+
+    MEMBER {
+        string member_id PK
+        string full_name
+        string email UK
+        string password_hash
+        date date_joined
+        string status
+        string member_tier
+    }
+
+    SAVINGS_ACCOUNT {
+        string account_id PK
+        string member_id FK
+        decimal balance
+        decimal total_deposits
+        decimal interest_earned
+        date created_date
+        string account_status
+    }
+
+    LOAN {
+        string loan_id PK
+        string member_id FK
+        decimal principal_amount
+        decimal current_balance
+        decimal interest_rate
+        date loan_date
+        date due_date
+        string loan_status
+        int repayment_months
+    }
+
+    TRANSACTION {
+        string transaction_id PK
+        string member_id FK
+        string account_id FK
+        string loan_id FK
+        string type
+        decimal amount
+        date transaction_date
+        string description
+        string status
+    }
+
+    LOAN_PAYMENT {
+        string payment_id PK
+        string loan_id FK
+        decimal amount_paid
+        date payment_date
+        decimal remaining_balance
+        string payment_status
+    }
+
+    INTEREST_CREDIT {
+        string credit_id PK
+        string account_id FK
+        decimal interest_amount
+        date credit_date
+        string period
+    }
+
+    NOTIFICATION {
+        string notification_id PK
+        string member_id FK
+        string title
+        string message
+        string notification_type FK
+        boolean is_read
+        date created_date
+        date read_date
+    }
+
+    NOTIFICATION_TYPE {
+        string type_id PK
+        string type_name
+        string description
+    }
+
+    COMMUNICATION {
+        string message_id PK
+        string sender_id FK
+        string recipient_id FK
+        string subject
+        string content
+        date sent_date
+        boolean is_read
+    }
+
+    SOCIAL_PERFORMANCE {
+        string performance_id PK
+        string member_id FK
+        decimal credit_score
+        int loan_count
+        decimal repayment_rate
+        date last_updated
+        string tier_level
+    }

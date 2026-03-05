@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Savings Tracking Module</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/modules.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="../img/logo.png" alt="Logo" class="logo">
+                </div>
+                <div class="logo-text">
+                    <h2 class="app-name">Microfinance</h2>
+                    <span class="app-tagline">32005</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i data-lucide="panel-left-close"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">MAIN MENU</span>
+                
+                <a href="../modules/dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="communication">
+                        <div class="nav-item-content">
+                            <i data-lucide="message-circle"></i>
+                            <span>Communication Management</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-communication">
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="send"></i>
+                            <span>Send Messages</span>
+                        </a>
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                        <a href="./communicationmgt.html" class="submenu-item">
+                            <i data-lucide="clock"></i>
+                            <span>Reminders</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu active" data-module="savings">
+                        <div class="nav-item-content">
+                            <i data-lucide="piggy-bank"></i>
+                            <span>Savings Tracking</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu active" id="submenu-savings">
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="receipt"></i>
+                            <span>View Records</span>
+                        </a>
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="plus-circle"></i>
+                            <span>Deposits</span>
+                        </a>
+                        <a href="./savingstracking.html" class="submenu-item">
+                            <i data-lucide="bar-chart-3"></i>
+                            <span>Reports</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="social">
+                        <div class="nav-item-content">
+                            <i data-lucide="users"></i>
+                            <span>Social Performance</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-social">
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="user-check"></i>
+                            <span>Members</span>
+                        </a>
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="trending-up"></i>
+                            <span>Impact</span>
+                        </a>
+                        <a href="./socialperformance.html" class="submenu-item">
+                            <i data-lucide="pie-chart"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item-group">
+                    <button class="nav-item has-submenu" data-module="consolidation">
+                        <div class="nav-item-content">
+                            <i data-lucide="database"></i>
+                            <span>Consolidation</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="submenu-icon"></i>
+                    </button>
+                    <div class="submenu" id="submenu-consolidation">
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="merge"></i>
+                            <span>Data Integration</span>
+                        </a>
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Quality</span>
+                        </a>
+                        <a href="./consolidation.html" class="submenu-item">
+                            <i data-lucide="monitor"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">SETTINGS</span>
+                
+                <a href="./configuration.html" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Configuration</span>
+                </a>
+
+                <a href="./security.html" class="nav-item">
+                    <i data-lucide="shield"></i>
+                    <span>Security</span>
+                </a>
+
+                <a href="../login.html" class="nav-item">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../img/profile.png" alt="User">
+                </div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+                <button class="user-menu-btn">
+                    <i data-lucide="more-vertical"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="header-title">
+                    <h1>Savings Tracking</h1>
+                    <p>Manage and monitor client savings accounts</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="search" placeholder="Search records...">
+                </div>
+                <button class="icon-btn">
+                    <i data-lucide="bell"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="header-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+                    <h2>Savings Overview</h2>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Savings</span>
+                        <span class="stat-value" id="totalSavings">₱0.00</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Active Accounts</span>
+                        <span class="stat-value" id="activeAccounts">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Deposits</span>
+                        <span class="stat-value" id="totalDeposits">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Interest Earned</span>
+                        <span class="stat-value" id="interestEarned">₱0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Deposit -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="plus-circle"></i>
+                    Record Deposit
+                </h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Client ID</label>
+                        <input type="text" id="clientId" placeholder="Enter client ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Deposit Amount (₱)</label>
+                        <input type="number" id="depositAmount" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Deposit Type</label>
+                        <select id="depositType">
+                            <option value="voluntary">Voluntary Savings</option>
+                            <option value="mandatory">Mandatory Savings</option>
+                            <option value="special">Special Savings</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="depositDate">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="recordDeposit()">
+                        <i data-lucide="save"></i>
+                        <span>Record Deposit</span>
+                    </button>
+                    <button class="btn-secondary" onclick="clearDepositForm()">
+                        <i data-lucide="x"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Record Withdrawal -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="minus-circle"></i>
+                    Record Withdrawal
+                </h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Client ID</label>
+                        <input type="text" id="withdrawalClientId" placeholder="Enter client ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Withdrawal Amount (₱)</label>
+                        <input type="number" id="withdrawalAmount" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Withdrawal Type</label>
+                        <select id="withdrawalType">
+                            <option value="partial">Partial Withdrawal</option>
+                            <option value="full">Full Withdrawal</option>
+                            <option value="emergency">Emergency Withdrawal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="withdrawalDate">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="recordWithdrawal()">
+                        <i data-lucide="save"></i>
+                        <span>Record Withdrawal</span>
+                    </button>
+                    <button class="btn-secondary" onclick="clearWithdrawalForm()">
+                        <i data-lucide="x"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Savings Records -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="receipt"></i>
+                    Savings Records
+                </h3>
+
+                <div class="filter-section">
+                    <select id="filterType" onchange="filterRecords()">
+                        <option value="">All Types</option>
+                        <option value="deposit">Deposits</option>
+                        <option value="withdrawal">Withdrawals</option>
+                    </select>
+                    <input type="text" id="searchRecords" placeholder="Search by Client ID..." onkeyup="filterRecords()" style="padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; background: var(--background); color: var(--text-primary);">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Client ID</th>
+                                <th>Type</th>
+                                <th>Amount (₱)</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 32px; color: var(--text-secondary);">
+                                    No records yet. Add a deposit or withdrawal to get started.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Savings Reports -->
+            <div class="section">
+                <h3 class="section-title">
+                    <i data-lucide="bar-chart-3"></i>
+                    Savings Reports
+                </h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Report Type</label>
+                        <select id="reportType">
+                            <option value="summary">Summary Report</option>
+                            <option value="detailed">Detailed Report</option>
+                            <option value="interest">Interest Calculation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>From Date</label>
+                        <input type="date" id="reportFromDate">
+                    </div>
+                    <div class="form-group">
+                        <label>To Date</label>
+                        <input type="date" id="reportToDate">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="generateReport()">
+                        <i data-lucide="download"></i>
+                        <span>Generate Report</span>
+                    </button>
+                </div>
+
+                <div id="reportOutput" style="margin-top: 24px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // helper for system notifications (same as in other modules)
+        function addSystemNotification(text) {
+            let msgs = JSON.parse(localStorage.getItem('messages')) || [];
+            msgs.unshift({
+                id: Date.now() + Math.random(),
+                clientId: 'system',
+                message: text,
+                channel: 'inapp',
+                priority: 'high',
+                status: 'sent',
+                timestamp: new Date().toLocaleString(),
+                deliveryTime: new Date().toLocaleString()
+            });
+            localStorage.setItem('messages', JSON.stringify(msgs));
+            const NOTIF_STORAGE_KEY = 'mf_notifications_v1';
+            let notifs = [];
+            try { notifs = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY)) || []; } catch(e) { notifs = []; }
+            notifs.unshift({
+                id: Date.now() + Math.random(),
+                type: 'system',
+                title: 'Savings Update',
+                message: text,
+                amount: '',
+                amountType: '',
+                time: new Date().toLocaleString(),
+                unread: true,
+                icon: '💰'
+            });
+            localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(notifs));
+            window.dispatchEvent(new Event('notifications:updated'));
+        }
+        
+        // client validation helpers (copied from dashboard.js)
+        function isValidClient(clientId) {
+            if (!clientId) return false;
+            const members = JSON.parse(localStorage.getItem('socialMembers')) || [];
+            return members.some(m=>m.memberId === clientId);
+        }
+        window.isValidClient = isValidClient;
+
+        // user menu helper
+        function setupUserMenu() {
+            const footer = document.querySelector('.sidebar-footer .user-profile');
+            if (!footer) return;
+            const menu = document.createElement('div');
+            menu.className = 'user-menu-dropdown';
+            menu.innerHTML = `
+                <a href="../user/settings.html">Settings</a>
+                <a href="../login.html">Logout</a>
+            `;
+            footer.appendChild(menu);
+            footer.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('visible'); });
+            document.addEventListener('click', () => { menu.classList.remove('visible'); });
+        }
+
+        function requireClients() {
+            const members = JSON.parse(localStorage.getItem('socialMembers')) || [];
+            if (members.length === 0) {
+                alert('No clients registered yet. Please add at least one member in Social Performance before using other modules.');
+                window.location.href = '../modules/socialperformance.html';
+                return false;
+            }
+            return true;
+        }
+        window.requireClients = requireClients;
+
+        // Initialize
+        let records = JSON.parse(localStorage.getItem('savingsRecords')) || [];
+        let lang = localStorage.getItem('lang') || 'en';
+
+        // Set today's date as default
+        document.getElementById('depositDate').valueAsDate = new Date();
+        document.getElementById('withdrawalDate').valueAsDate = new Date();
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        // Load theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        });
+
+        // Restore sidebar state
+        if (localStorage.getItem('sidebarCollapsed') === 'true') {
+            sidebar.classList.add('collapsed');
+        }
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Submenu toggle
+        document.querySelectorAll('.nav-item.has-submenu').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const submenu = btn.nextElementSibling;
+                submenu.classList.toggle('active');
+                btn.classList.toggle('active');
+            });
+        });
+
+        // Initialize lucide icons
+        lucide.createIcons();
+
+        // Record deposit
+        function recordDeposit() {
+            const clientId = document.getElementById('clientId').value.trim();
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const type = document.getElementById('depositType').value;
+            const date = document.getElementById('depositDate').value;
+
+            if (!clientId || !amount || !date) {
+                alert('Please fill all fields');
+                return;
+            }            if (!isValidClient(clientId)) {
+                alert('Client ID not found – register member first');
+                return;
+            }
+            records.push({
+                id: Date.now(),
+                clientId: clientId,
+                type: 'deposit',
+                subType: type,
+                amount: amount,
+                date: date,
+                status: 'completed',
+                timestamp: new Date().toLocaleString()
+            });
+            addSystemNotification(`Deposit of ₱${amount.toFixed(2)} recorded for client ${clientId}.`);
+
+            localStorage.setItem('savingsRecords', JSON.stringify(records));
+            updateStats();
+            displayRecords();
+            clearDepositForm();
+        }
+
+        // Record withdrawal
+        function recordWithdrawal() {
+            const clientId = document.getElementById('withdrawalClientId').value.trim();
+            const amount = parseFloat(document.getElementById('withdrawalAmount').value);
+            const type = document.getElementById('withdrawalType').value;
+            const date = document.getElementById('withdrawalDate').value;
+
+            if (!clientId || !amount || !date) {
+                alert('Please fill all fields');
+                return;
+            }
+            if (!isValidClient(clientId)) {
+                alert('Client ID not found – register member first');
+                return;
+            }
+
+            records.push({
+                id: Date.now(),
+                clientId: clientId,
+                type: 'withdrawal',
+                subType: type,
+                amount: amount,
+                date: date,
+                status: 'completed',
+                timestamp: new Date().toLocaleString()
+            });
+            addSystemNotification(`Withdrawal of ₱${amount.toFixed(2)} recorded for client ${clientId}.`);
+
+            localStorage.setItem('savingsRecords', JSON.stringify(records));
+            updateStats();
+            displayRecords();
+            clearWithdrawalForm();
+        }
+
+        // Clear forms
+        function clearDepositForm() {
+            document.getElementById('clientId').value = '';
+            document.getElementById('depositAmount').value = '';
+            document.getElementById('depositType').value = 'voluntary';
+            document.getElementById('depositDate').valueAsDate = new Date();
+        }
+
+        function clearWithdrawalForm() {
+            document.getElementById('withdrawalClientId').value = '';
+            document.getElementById('withdrawalAmount').value = '';
+            document.getElementById('withdrawalType').value = 'partial';
+            document.getElementById('withdrawalDate').valueAsDate = new Date();
+        }
+
+        // Display records
+        function displayRecords() {
+            const table = document.getElementById('recordsTable');
+            
+            if (records.length === 0) {
+                table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 32px; color: var(--text-secondary);">No records yet</td></tr>';
+                return;
+            }
+
+            table.innerHTML = records.map(record => `
+                <tr>
+                    <td>${record.clientId}</td>
+                    <td><span class="badge ${record.type === 'deposit' ? 'badge-success' : 'badge-warning'}">${record.type.charAt(0).toUpperCase() + record.type.slice(1)}</span></td>
+                    <td>₱${record.amount.toFixed(2)}</td>
+                    <td>${new Date(record.date).toLocaleDateString()}</td>
+                    <td><span class="badge badge-success">${record.status}</span></td>
+                    <td>
+                        <button class="btn-secondary" onclick="deleteRecord(${record.id})" style="padding: 6px 12px; font-size: 12px;">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter records
+        function filterRecords() {
+            const type = document.getElementById('filterType').value;
+            const search = document.getElementById('searchRecords').value.toLowerCase();
+
+            const filtered = records.filter(record => {
+                const typeMatch = !type || record.type === type;
+                const searchMatch = record.clientId.toLowerCase().includes(search);
+                return typeMatch && searchMatch;
+            });
+
+            const table = document.getElementById('recordsTable');
+            
+            if (filtered.length === 0) {
+                table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 32px; color: var(--text-secondary);">No matching records</td></tr>';
+                return;
+            }
+
+            table.innerHTML = filtered.map(record => `
+                <tr>
+                    <td>${record.clientId}</td>
+                    <td><span class="badge ${record.type === 'deposit' ? 'badge-success' : 'badge-warning'}">${record.type.charAt(0).toUpperCase() + record.type.slice(1)}</span></td>
+                    <td>₱${record.amount.toFixed(2)}</td>
+                    <td>${new Date(record.date).toLocaleDateString()}</td>
+                    <td><span class="badge badge-success">${record.status}</span></td>
+                    <td>
+                        <button class="btn-secondary" onclick="deleteRecord(${record.id})" style="padding: 6px 12px; font-size: 12px;">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Delete record
+        function deleteRecord(id) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                records = records.filter(r => r.id !== id);
+                localStorage.setItem('savingsRecords', JSON.stringify(records));
+                updateStats();
+                displayRecords();
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalSavings = records.reduce((sum, r) => r.type === 'deposit' ? sum + r.amount : sum - r.amount, 0);
+            const deposits = records.filter(r => r.type === 'deposit');
+            const activeAccounts = new Set(records.map(r => r.clientId)).size;
+
+            document.getElementById('totalSavings').textContent = '₱' + totalSavings.toFixed(2);
+            document.getElementById('activeAccounts').textContent = activeAccounts;
+            document.getElementById('totalDeposits').textContent = deposits.length;
+            document.getElementById('interestEarned').textContent = '₱' + (totalSavings * 0.02).toFixed(2);
+        }
+
+        // Generate report
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const fromDate = document.getElementById('reportFromDate').value;
+            const toDate = document.getElementById('reportToDate').value;
+
+            const filtered = records.filter(r => {
+                if (fromDate && new Date(r.date) < new Date(fromDate)) return false;
+                if (toDate && new Date(r.date) > new Date(toDate)) return false;
+                return true;
+            });
+
+            let output = '<div style="background: var(--background); padding: 20px; border-radius: 10px; margin-top: 16px;">';
+            output += `<h4 style="margin-bottom: 16px;">Report: ${reportType.charAt(0).toUpperCase() + reportType.slice(1)}</h4>`;
+            output += `<p>Total Records: ${filtered.length}</p>`;
+            
+            const totalDeposits = filtered.filter(r => r.type === 'deposit').reduce((sum, r) => sum + r.amount, 0);
+            const totalWithdrawals = filtered.filter(r => r.type === 'withdrawal').reduce((sum, r) => sum + r.amount, 0);
+            
+            output += `<p>Total Deposits: ₱${totalDeposits.toFixed(2)}</p>`;
+            output += `<p>Total Withdrawals: ₱${totalWithdrawals.toFixed(2)}</p>`;
+            output += `<p>Net Savings: ₱${(totalDeposits - totalWithdrawals).toFixed(2)}</p>`;
+            output += '</div>';
+
+            document.getElementById('reportOutput').innerHTML = output;
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            if (!requireClients()) return;   // ensure at least one client exists
+            setupUserMenu();
+            updateStats();
+            displayRecords();
+            lucide.createIcons();
+        });
+
+        // generic click alert for unbound buttons (toast if available)
+        document.querySelectorAll('button').forEach(b => {
+            if (!b.onclick) {
+                b.addEventListener('click', () => {
+                    const label = b.textContent.trim() || b.title || 'button';
+                    if (typeof showToast === 'function') showToast(label + ' clicked', 'info');
+                    else alert(label + ' clicked');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
